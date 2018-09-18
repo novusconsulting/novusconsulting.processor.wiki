@@ -46,3 +46,12 @@ model.Query = "SELECT {[Measures].[Sales Amount], [Measures].[Tax Amount] } ON C
 var responseModel = Processor.Process(model);
 if (!responseModel.Success) { throw new Exception(responseModel.Message); }
 ```
+### Executing SQL query using Microsoft Access
+```cs
+var model = new ProcessRequestModel();
+model.Type = "microsoftaccess";
+model.ConnectionString= "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\\data.accdb;"
+model.Query = "SELECT * FROM [Table]";
+var responseModel = Processor.Process(model);
+if (!responseModel.Success) { throw new Exception(responseModel.Message); }
+```
