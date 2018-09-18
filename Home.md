@@ -19,3 +19,12 @@ model.Database = "MyDatabase";
 var responseModel = Processor.Process(model);
 if (!responseModel.Success) { throw new Exception(responseModel.Message); }
 ```
+### Executing XMLA script using Microsoft SQL Server Analysis Services
+```cs
+var model = new ProcessRequestModel();
+model.Type = "execute";
+model.Url = "http://localhost/olap/msmdpump.dll"
+model.Query = @"C:\script.xmla";
+var responseModel = Processor.Process(model);
+if (!responseModel.Success) { throw new Exception(responseModel.Message); }
+```
