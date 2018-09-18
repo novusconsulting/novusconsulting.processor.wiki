@@ -37,3 +37,12 @@ model.Database = "MyDatabase";
 var responseModel = Processor.Process(model);
 if (!responseModel.Success) { throw new Exception(responseModel.Message); }
 ```
+### Executing MDX query using Microsoft SQL Server Analysis Services
+```cs
+var model = new ProcessRequestModel();
+model.Type = "microsoftsqlserveranalysisservices";
+model.ConnectionString= "Data Source=localhost;Initial Catalog=MyDatabase;"
+model.Query = "SELECT {[Measures].[Sales Amount], [Measures].[Tax Amount] } ON COLUMNS...";
+var responseModel = Processor.Process(model);
+if (!responseModel.Success) { throw new Exception(responseModel.Message); }
+```
