@@ -1,0 +1,21 @@
+## What is NovusConsulting.Processor?
+
+**NovusConsulting.Processor** is a C# .NET Framework class library. It contains the following types:
+
+* Processor
+* ProcessRequestModel
+* ProcessResponseModel
+
+## Where can I get NovusConsulting.Processor?
+You can get it via nuget at https://www.nuget.org/packages/NovusConsulting.Processor/
+
+## How do I use NovusConsulting.Processor?
+### Processing a database using Microsoft SQL Server Analysis Services
+```cs
+var model = new ProcessRequestModel();
+model.Type = "process";
+model.Url = "http://localhost/olap/msmdpump.dll";
+model.Database = "MyDatabase";
+var responseModel = Processor.Process(model);
+if (!responseModel.Success) { throw new Exception(responseModel.Message); }
+```
