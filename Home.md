@@ -28,3 +28,12 @@ model.Query = @"C:\script.xmla";
 var responseModel = Processor.Process(model);
 if (!responseModel.Success) { throw new Exception(responseModel.Message); }
 ```
+### Dropping a database using Microsoft SQL Server Analysis Services
+```cs
+var model = new ProcessRequestModel();
+model.Type = "drop";
+model.Url = "http://localhost/olap/msmdpump.dll";
+model.Database = "MyDatabase";
+var responseModel = Processor.Process(model);
+if (!responseModel.Success) { throw new Exception(responseModel.Message); }
+```
