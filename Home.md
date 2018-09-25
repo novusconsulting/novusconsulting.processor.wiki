@@ -12,12 +12,15 @@ You can get it via nuget at https://www.nuget.org/packages/NovusConsulting.Proce
 ## How do I use NovusConsulting.Processor?
 ### Processing a database using Microsoft SQL Server Analysis Services
 ```cs
-var model = new ProcessRequestModel();
-model.Type = "process";
-model.Url = "http://localhost/olap/msmdpump.dll";
-model.Database = "MyDatabase";
-var responseModel = Processor.Process(model);
-if (!responseModel.Success) { throw new Exception(responseModel.Message); }
+                using (var processor = new NovusConsulting.Processor.V1.Processor())
+                {
+                    var model = new ProcessRequestModel();
+                    model.Type = "process";
+                    model.Url = "http://localhost/olap/msmdpump.dll";
+                    model.Database = "MyDatabase";
+                    var responseModel = processor.Process(model);
+                    if (!responseModel.Success) { throw new Exception(responseModel.Message); }
+                }
 ```
 ### Executing XMLA script using Microsoft SQL Server Analysis Services
 ```cs
