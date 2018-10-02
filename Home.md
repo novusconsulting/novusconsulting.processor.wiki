@@ -2,6 +2,7 @@
 
 **NovusConsulting.Processor** is a C# .NET Framework class library. It contains the following types:
 
+* ProcessorDataTable
 * Processor
 * ProcessRequestModel
 * ProcessResponseModel
