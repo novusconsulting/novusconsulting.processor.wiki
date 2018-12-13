@@ -1,18 +1,31 @@
 ## What is NovusConsulting.Processor?
 
-**NovusConsulting.Processor** is a C# .NET Framework class library. It contains the following types:
+**NovusConsulting.Processor** is a C# .NET Framework class library. It is a data processing library.
+It contains the following types:
 
-* ProcessorDataTable
-* Processor
-* ProcessRequestModel
-* ProcessResponseModel
+* **NovusConsulting.Processor.V1**
+  * NovusConsulting.Processor.V1.ProcessorDataTable
+  * NovusConsulting.Processor.V1.Processor
+  * NovusConsulting.Processor.V1.ProcessRequestModel
+  * NovusConsulting.Processor.V1.ProcessResponseModel
 
 ## Where can I get NovusConsulting.Processor?
 You can get it via nuget at https://www.nuget.org/packages/NovusConsulting.Processor/
 
 ## How do I use NovusConsulting.Processor?
-### Processing a database using Microsoft SQL Server Analysis Services
 ```cs
+using NovusConsulting.Processor.V1;
+using System;
+
+namespace Test.Processor
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            try
+            {
+                //Processing a database using Microsoft SQL Server Analysis Services
                 using (var processor = new NovusConsulting.Processor.V1.Processor())
                 {
                     var model = new ProcessRequestModel();
@@ -22,9 +35,7 @@ You can get it via nuget at https://www.nuget.org/packages/NovusConsulting.Proce
                     var responseModel = processor.Process(model);
                     if (!responseModel.Success) { throw new Exception(responseModel.Message); }
                 }
-```
-### Executing XMLA script using Microsoft SQL Server Analysis Services
-```cs
+                //Executing XMLA script using Microsoft SQL Server Analysis Services
                 using (var processor = new NovusConsulting.Processor.V1.Processor())
                 {
                     var model = new ProcessRequestModel();
@@ -34,9 +45,7 @@ You can get it via nuget at https://www.nuget.org/packages/NovusConsulting.Proce
                     var responseModel = processor.Process(model);
                     if (!responseModel.Success) { throw new Exception(responseModel.Message); }
                 }
-```
-### Dropping a database using Microsoft SQL Server Analysis Services
-```cs
+                //Dropping a database using Microsoft SQL Server Analysis Services
                 using (var processor = new NovusConsulting.Processor.V1.Processor())
                 {
                     var model = new ProcessRequestModel();
@@ -46,9 +55,7 @@ You can get it via nuget at https://www.nuget.org/packages/NovusConsulting.Proce
                     var responseModel = processor.Process(model);
                     if (!responseModel.Success) { throw new Exception(responseModel.Message); }
                 }
-```
-### Executing MDX query using Microsoft SQL Server Analysis Services
-```cs
+                //Executing MDX query using Microsoft SQL Server Analysis Services
                 using (var processor = new NovusConsulting.Processor.V1.Processor())
                 {
                     var model = new ProcessRequestModel();
@@ -58,9 +65,7 @@ You can get it via nuget at https://www.nuget.org/packages/NovusConsulting.Proce
                     var responseModel = processor.Process(model);
                     if (!responseModel.Success) { throw new Exception(responseModel.Message); }
                 }
-```
-### Executing SQL query using Microsoft Access
-```cs
+                //Executing SQL query using Microsoft Access
                 using (var processor = new NovusConsulting.Processor.V1.Processor())
                 {
                     var model = new ProcessRequestModel();
@@ -70,4 +75,16 @@ You can get it via nuget at https://www.nuget.org/packages/NovusConsulting.Proce
                     var responseModel = processor.Process(model);
                     if (!responseModel.Success) { throw new Exception(responseModel.Message); }
                 }
+                Console.WriteLine("Finished.");
+                Console.ReadLine();
+            }
+            catch (Exception exception)
+            {
+                var message = string.Format("{0}: {1}", exception.Message, exception.StackTrace);
+                Console.WriteLine(message);
+                Console.ReadLine();
+            }
+        }
+    }
+}
 ```
