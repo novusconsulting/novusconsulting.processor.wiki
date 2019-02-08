@@ -1,13 +1,6 @@
 ## What is NovusConsulting.Processor?
 
-**NovusConsulting.Processor** is a C# .NET Framework class library. It is a data processing library.
-It contains the following types:
-
-* **NovusConsulting.Processor.V1**
-  * NovusConsulting.Processor.V1.ProcessorDataTable
-  * NovusConsulting.Processor.V1.Processor
-  * NovusConsulting.Processor.V1.ProcessRequestModel
-  * NovusConsulting.Processor.V1.ProcessResponseModel
+**NovusConsulting.Processor** is a C# .NET Framework class library.
 
 ## Where can I get NovusConsulting.Processor?
 You can get it via nuget at https://www.nuget.org/packages/NovusConsulting.Processor/
